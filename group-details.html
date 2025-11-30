@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Group Details | SportsConnect</title>
+
+    <!-- Global Styles -->
+      <link rel="stylesheet" href="home_style.css" />
+
+    <!-- Group Details Custom CSS -->
+    <style>
+      body {
+        background: #f7faf7;
+      }
+
+      .group-hero {
+        width: 100%;
+        height: 340px;
+        border-radius: 14px;
+        overflow: hidden;
+        position: relative;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+        margin-bottom: 20px;
+      }
+      .group-hero img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: brightness(0.85);
+      }
+      .group-hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(0, 0, 0, 0) 10%,
+          rgba(0, 0, 0, 0.55)
+        );
+        display: flex;
+        align-items: flex-end;
+        padding: 25px;
+      }
+      .group-title {
+        color: #fff;
+        font-size: 2.2rem;
+        font-weight: 800;
+        margin: 0;
+      }
+      .group-sub {
+        color: #cffff1;
+        margin-top: 6px;
+        font-size: 1rem;
+      }
+
+      .details-grid {
+        max-width: 1200px;
+        margin: auto;
+        padding: 20px;
+        display: grid;
+        grid-template-columns: 1fr 330px;
+        gap: 20px;
+      }
+
+      .card {
+        background: #fff;
+        padding: 20px;
+        border-radius: 14px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      }
+
+      .card h3 {
+        margin-top: 0;
+        color: #0f4c2e;
+      }
+
+      .chip {
+        display: inline-block;
+        padding: 6px 12px;
+        background: #e7fff2;
+        border-radius: 10px;
+        color: #0f4c2e;
+        margin-right: 6px;
+        margin-bottom: 6px;
+      }
+
+      .btn-primary {
+        padding: 12px 14px;
+        background: linear-gradient(135deg, #00c06b, #009a55);
+        color: #fff;
+        border: none;
+        font-weight: 700;
+        border-radius: 10px;
+        cursor: pointer;
+        width: 100%;
+      }
+      .btn-primary:hover {
+        background: linear-gradient(135deg, #00e17a, #00a353);
+      }
+
+      .btn-secondary {
+        padding: 10px 14px;
+        border-radius: 10px;
+        border: 1px solid #ccc;
+        background: #fff;
+        cursor: pointer;
+        width: 100%;
+        margin-top: 10px;
+      }
+      /* CHAT BOX */
+      .chat-box {
+        width: 100%;
+        height: 260px;
+        background: #f3fbf5;
+        border-radius: 12px;
+        padding: 12px;
+        overflow-y: auto;
+        margin-bottom: 12px;
+        border: 1px solid #dcefe3;
+      }
+
+      .chat-msg {
+        background: #fff;
+        padding: 10px 12px;
+        border-radius: 12px;
+        margin-bottom: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      }
+
+      .chat-msg-user {
+        font-weight: bold;
+        color: #0f4c2e;
+      }
+
+      .chat-msg-time {
+        font-size: 0.8rem;
+        color: #6b6b6b;
+      }
+
+      .chat-input {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .chat-input input {
+        flex: 1;
+        padding: 10px;
+        border-radius: 10px;
+        border: 1px solid #ccc;
+      }
+
+      @media (max-width: 900px) {
+        .details-grid {
+          grid-template-columns: 1fr;
+        }
+        .group-hero {
+          height: 260px;
+        }
+      }
+    </style>
+
+    <script src="group-details.js" defer></script>
+  </head>
+
+  <body>
+    <!-- HEADER -->
+    <header class="navbar enhanced-nav">
+      <div class="nav-inner">
+        <div class="nav-logo">🏏 <span>SportsConnect</span></div>
+        <nav class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="discover.html">Discover</a>
+          <a href="events.html">Events</a>
+          <a href="mygroups.html">My Groups</a>
+          <a href="profile.html">Profile</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="container">
+      <!-- HERO -->
+      <div class="group-hero">
+        <img id="groupImage" />
+        <div class="group-hero-overlay">
+          <div>
+            <h1 id="groupName" class="group-title">Loading...</h1>
+            <div id="groupLocation" class="group-sub"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DETAILS -->
+      <div class="details-grid">
+        <!-- LEFT DETAILS -->
+        <div class="card">
+          <h3>About This Group</h3>
+          <p id="groupDescription">Loading...</p>
+
+          <h3 style="margin-top: 20px">Sport & Category</h3>
+          <div id="groupSport" class="chip"></div>
+
+          <h3 style="margin-top: 20px">Members</h3>
+          <p><strong id="groupMembers"></strong> active members</p>
+
+          <h3 style="margin-top: 20px">Schedule</h3>
+          <p id="groupSchedule">
+            This group meets weekly for practice sessions.
+          </p>
+
+          <h3 style="margin-top: 20px">Contact</h3>
+          <p id="groupContact">Not provided.</p>
+        </div>
+        <!-- GROUP CHAT -->
+        <div class="card">
+          <h3>Group Chat</h3>
+
+          <div id="chatMessages" class="chat-box"></div>
+
+          <div class="chat-input">
+            <input type="text" id="chatText" placeholder="Type a message..." />
+            <button id="sendMsgBtn" class="btn-primary">Send</button>
+          </div>
+        </div>
+        <!-- RIGHT SIDEBAR -->
+        <div class="card">
+          <h3>Actions</h3>
+          <button id="joinBtn" class="btn-primary">Join Group</button>
+          <button
+            onclick="window.location.href='mygroups.html'"
+            class="btn-secondary"
+          >
+            ← Back to My Groups
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="enhanced-footer">
+      <div class="footer-inner">
+        <div>
+          <h3>🏏 SportsConnect</h3>
+          <p>Your gateway to sports grounds, groups & events.</p>
+        </div>
+
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <a href="index.html">Home</a>
+          <a href="discover.html">Discover</a>
+          <a href="events.html">Events</a>
+          <a href="mygroups.html">My Groups</a>
+        </div>
+
+        <div class="footer-social">
+          <h4>Contact</h4>
+          <p>Email: sportsconnect@gmail.com</p>
+          <p>Phone: 999-888-7777</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        © 2025 SportsConnect — All Rights Reserved
+      </div>
+    </footer>
+  </body>
+</html>

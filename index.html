@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SportsConnect – Home</title>
+
+    <!-- MAIN HOME PAGE CSS -->
+    <link rel="stylesheet" href="home_style.css" />
+
+    <!-- Leaflet Map -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- GeoSearch -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet-geosearch@3.6.0/dist/geosearch.css"
+    />
+    <script src="https://unpkg.com/leaflet-geosearch@3.6.0/dist/geosearch.umd.js"></script>
+
+    <!-- HOME SCRIPT -->
+    <script src="home_script.js" defer></script>
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+    <header class="navbar enhanced-nav">
+      <div class="nav-inner">
+        <div class="nav-logo">🏏 <span>SportsConnect</span></div>
+        <nav class="nav-links">
+          <a href="index.html" class="active">Home</a>
+          <a href="discover.html">Discover</a>
+          <a href="events.html">Events</a>
+          <a href="mygroups.html">My Groups</a>
+          <a href="profile.html">Profile</a>
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      <!-- HERO + MAP + SEARCH -->
+      <section class="home-hero">
+        <div class="hero-left">
+          <h1 class="hero-title">Find the Best Grounds Near You</h1>
+          <p class="hero-sub">
+            Search sports grounds, parks, and events around you.
+          </p>
+          <div class="search-row">
+            <input
+              id="mapSearch"
+              class="map-search-box"
+              placeholder="Search for a location..."
+            />
+            <button class="btn btn-accent" onclick="searchMap()">Search</button>
+          </div>
+        </div>
+      </section>
+      <section class="map-section">
+        <div class="map-card-large">
+          <div id="map"></div>
+        </div>
+      </section>
+      <!-- POPULAR GROUNDS -->
+      <section class="popular-section">
+        <h2 class="popular-title">List of Popular Grounds</h2>
+        <div class="ground-grid">
+          <!-- Ground 1 -->
+          <div class="ground-card">
+            <img src="Screenshot 2025-11-23 152117.jpg" class="ground-thumb" />
+            <div class="ground-body">
+              <h4>Central Park Ground</h4>
+              <div class="muted">Connaught Place, New Delhi</div>
+              <div class="ground-actions">
+                <button
+                  class="btn-view"
+                  onclick="openGroundFromHome(
+                                'Central Park Ground',
+                                'Connaught Place, New Delhi',
+                                ['Football','Lights','Washroom'],
+                                'A popular ground located in the heart of Delhi.',
+                                'images/ground1.jpg',
+                                28.6329,
+                                77.2197
+                            )"
+                >
+                  View Details
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- Ground 2 -->
+          <div class="ground-card">
+            <img src="Screenshot 2025-11-30 181541.jpg" class="ground-thumb" />
+            <div class="ground-body">
+              <h4>Northend Cricket Arena</h4>
+              <div class="muted">Rohini Sector 9, Delhi</div>
+              <div class="ground-actions">
+                <button
+                  class="btn-view"
+                  onclick="openGroundFromHome(
+                                'Northend Cricket Arena',
+                                'Rohini Sector 9, Delhi',
+                                ['Cricket Turf','Net Practice','Canteen'],
+                                'A premium cricket turf ideal for matches and practice.',
+                                'images/ground2.jpg',
+                                28.7499,
+                                77.0565
+                            )"
+                >
+                  View Details
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- Ground 3 -->
+          <div class="ground-card">
+            <img src="Screenshot 2025-11-22 232819.jpg" class="ground-thumb" />
+            <div class="ground-body">
+              <h4>Metro Badminton Hub</h4>
+              <div class="muted">Noida Sector 62</div>
+              <div class="ground-actions">
+                <button
+                  class="btn-view"
+                  onclick="openGroundFromHome(
+                                'Metro Badminton Hub',
+                                'Noida Sector 62',
+                                ['Indoor Courts','Coaching','Parking'],
+                                'Indoor badminton courts with synthetic flooring.',
+                                'images/ground3.jpg',
+                                28.6300,
+                                77.3730
+                            )"
+                >
+                  View Details
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- UPCOMING EVENTS -->
+      <section class="events-section">
+        <h2 class="events-title">Upcoming Events</h2>
+        <div class="events-grid">
+          <!-- Event 1 -->
+          <div class="event-card">
+            <img src="Screenshot 2025-11-22 234118.jpg" class="event-thumb" />
+            <div class="event-content">
+              <h4>Football Tournament</h4>
+              <div class="meta">Date: 25 July 2025 • Playground A</div>
+              <div class="event-actions">
+                <button
+                  class="btn-view"
+                  onclick="openEventFromHome(
+        'Football Tournament',
+        'Playground A, New Delhi',
+        '25 July 2025, 4:00 PM – 8:00 PM',
+        {
+            category: 'Football',
+            skill: 'Open for all levels',
+            fee: '₹200 per player',
+            contact: 'Rahul Mehra (9898989898)',
+            rules: [
+                '7v7 format',
+                'Rolling substitutions allowed',
+                'Match duration: 20 mins each half',
+                'Referee decisions are final'
+            ],
+            highlights: [
+                'Trophy for winners',
+                'Snacks & drinks provided',
+                'Live photography',
+                'Certificates for all teams'
+            ],
+            bring: ['Football shoes', 'Team jersey', 'Water bottle'],
+            description: 'A thrilling open football tournament hosted at Playground A. Suitable for players of all levels. A great chance to compete, improve, and enjoy the sport!'
+        },
+        'Screenshot 2025-11-22 234118.jpg'
+    )"
+                >
+                  View Details
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- Event 2 -->
+          <div class="event-card">
+            <img src="Screenshot 2025-11-22 234256.jpg" class="event-thumb" />
+            <div class="event-content">
+              <h4>Badminton Doubles League</h4>
+              <div class="meta">Date: 28 July 2025 • Indoor Court 4</div>
+              <div class="event-actions">
+                <button
+                  class="btn-view"
+                  onclick="openEventFromHome(
+        'Badminton Doubles League',
+        'Indoor Court 4, Noida',
+        '28 July 2025, 2:00 PM – 6:00 PM',
+        {
+            category: 'Badminton',
+            skill: 'Intermediate & Advanced',
+            fee: '₹350 per pair',
+            contact: 'Priya Sharma (9876543210)',
+            rules: [
+                'Standard doubles rules apply',
+                'Each match best of 3 sets to 21',
+                'Knockout format',
+                'Players must bring their own rackets'
+            ],
+            highlights: [
+                'Professional umpires',
+                'Prizes worth ₹10,000',
+                'Air-conditioned court',
+                'HD action photographs'
+            ],
+            bring: ['Racket', 'Non-marking shoes', 'Wristband'],
+            description: 'A competitive badminton doubles league designed for players looking for serious gameplay. Perfect venue with AC courts and professional arrangements.'
+        },
+        'Screenshot 2025-11-22 234256.jpg'
+    )"
+                >
+                  View Details
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- FOOTER -->
+    <footer class="enhanced-footer">
+      <div class="footer-inner">
+        <div class="footer-left">
+          <h3>🏏 SportsConnect</h3>
+          <p>Connecting players, events & grounds across India.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <a href="index.html">Home</a>
+          <a href="discover.html">Discover</a>
+          <a href="events.html">Events</a>
+          <a href="mygroups.html">My Groups</a>
+        </div>
+        <div class="footer-social">
+          <h4>Contact</h4>
+          <p>Email: sportsconnect@gmail.com</p>
+          <p>Phone: 999-888-7777</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2025 SportsConnect — All Rights Reserved.
+      </div>
+    </footer>
+  </body>
+</html>

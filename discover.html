@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Discover | SportsConnect</title>
+
+    <!-- Global Home Theme -->
+    <link rel="stylesheet" href="home_style.css" />
+
+    <!-- Discover Page Theme -->
+    <link rel="stylesheet" href="discover_style.css" />
+
+    <!-- Leaflet -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- GeoSearch -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet-geosearch@3.6.0/dist/geosearch.css"
+    />
+    <script src="https://unpkg.com/leaflet-geosearch@3.6.0/dist/geosearch.umd.js"></script>
+
+    <script src="script_discover.js" defer></script>
+  </head>
+
+  <body>
+    <!-- HEADER -->
+    <header class="navbar enhanced-nav">
+      <div class="nav-inner">
+        <div class="nav-logo">🏏 <span>SportsConnect</span></div>
+        <nav class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="discover.html" class="active">Discover</a>
+          <a href="events.html">Events</a>
+          <a href="mygroups.html">My Groups</a>
+          <a href="profile.html">Profile</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="discover-container">
+      <h2 class="section-title">Discover Sports Grounds</h2>
+
+      <!-- SEARCH + LOCATE -->
+      <div class="discover-top-bar">
+        <input
+          type="text"
+          id="discoverSearchInput"
+          class="discover-search-input"
+          placeholder="Search for a location..."
+        />
+        <button id="discoverSearchBtn" class="btn-green">Search</button>
+        <button id="locateBtn" class="btn-green">Locate Me</button>
+      </div>
+
+      <!-- MAP -->
+      <div id="discoverMap"></div>
+
+      <!-- FILTERS -->
+      <div id="filterPills">
+        <div class="pill active" data-cat="all">All</div>
+        <div class="pill" data-cat="Football">Football</div>
+        <div class="pill" data-cat="Cricket">Cricket</div>
+        <div class="pill" data-cat="Badminton">Badminton</div>
+      </div>
+
+      <!-- ROUTE BUTTONS -->
+      <div class="route-buttons">
+        <button id="drawRouteBtn" class="route-btn">Draw Route</button>
+        <button id="clearRouteBtn" class="route-btn">Clear Route</button>
+      </div>
+
+      <!-- TWO COLUMN LAYOUT -->
+      <div class="discover-grid">
+        <!-- LEFT SIDE: LIST OF GROUNDS -->
+        <div>
+          <h2 class="section-title">Nearby Grounds</h2>
+          <div id="discoverList"></div>
+        </div>
+
+        <!-- RIGHT SIDE: POPULAR GROUNDS -->
+        <aside>
+          <h2 class="section-title">Popular Grounds</h2>
+          <div id="popularSection"></div>
+
+          <button
+            id="openCreateGround"
+            class="btn-green"
+            style="margin-top: 20px; width: 100%"
+          >
+            + Add New Ground
+          </button>
+        </aside>
+      </div>
+    </div>
+
+    <!-- ADD NEW GROUND MODAL -->
+    <div id="createGroundModal">
+      <div class="modal-box">
+        <h3>Add New Ground</h3>
+
+        <form id="createGroundForm">
+          <input type="text" id="cg_name" placeholder="Ground Name" required />
+          <input type="text" id="cg_location" placeholder="Location" required />
+
+          <select id="cg_sport" required>
+            <option value="">Select Sport</option>
+            <option value="Football">Football</option>
+            <option value="Cricket">Cricket</option>
+            <option value="Badminton">Badminton</option>
+          </select>
+
+          <input type="text" id="cg_image" placeholder="Image URL (Optional)" />
+
+          <button type="submit" class="btn-green" style="width: 100%">
+            Save Ground
+          </button>
+          <button
+            type="button"
+            id="createCancel"
+            class="route-btn"
+            style="width: 100%; margin-top: 10px"
+          >
+            Cancel
+          </button>
+        </form>
+
+        <span
+          id="createClose"
+          style="
+            position: absolute;
+            top: 10px;
+            right: 16px;
+            cursor: pointer;
+            font-size: 20px;
+          "
+          >✖</span
+        >
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="enhanced-footer">
+      <div class="footer-inner">
+        <div>
+          <h3>🏏 SportsConnect</h3>
+          <p>Your gateway to sports grounds and events.</p>
+        </div>
+
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <a href="index.html">Home</a>
+          <a href="discover.html">Discover</a>
+          <a href="events.html">Events</a>
+          <a href="mygroups.html">My Groups</a>
+        </div>
+
+        <div class="footer-social">
+          <h4>Contact</h4>
+          <p>Email: sportsconnect@gmail.com</p>
+          <p>Phone: 999-888-7777</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        © 2025 SportsConnect — All Rights Reserved
+      </div>
+    </footer>
+  </body>
+</html>

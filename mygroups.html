@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>My Groups | SportsConnect</title>
+    <link rel="stylesheet" href="style.css" />
+
+    <style>
+      /* ==============================
+       GREEN THEME — MY GROUPS PAGE
+       ============================== */
+
+      body {
+        background: linear-gradient(135deg, #0f4c2e, #2d8f4e, #6bd17b);
+        background-size: 400% 400%;
+        animation: greenAnim 14s ease infinite;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        margin: 0;
+      }
+
+      @keyframes greenAnim {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      main.container {
+        padding-top: 40px;
+      }
+
+      /* USER CARD */
+      .user-header {
+        background: #ffffffdd;
+        backdrop-filter: blur(10px);
+        padding: 24px;
+        border-radius: 18px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        margin-bottom: 28px;
+      }
+
+      .user-header h3 {
+        margin: 0;
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: #0f4c2e;
+      }
+
+      .user-header p {
+        margin: 4px 0;
+        color: #333;
+      }
+
+      .logout-btn {
+        padding: 10px 16px;
+        border: 2px solid #28a745;
+        background: white;
+        color: #28a745;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: 0.25s;
+      }
+
+      .logout-btn:hover {
+        background: #eaffea;
+      }
+
+      /* GROUP GRID */
+      .group-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+      }
+
+      .group-card {
+        background: #ffffffdd;
+        backdrop-filter: blur(8px);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        transition: 0.25s ease;
+      }
+
+      .group-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 36px rgba(0, 0, 0, 0.22);
+      }
+
+      .group-card img {
+        width: 100%;
+        height: 160px;
+        object-fit: cover;
+      }
+
+      .gmeta {
+        padding: 16px;
+      }
+
+      .gmeta h4 {
+        margin: 0;
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #0f4c2e;
+      }
+
+      .chip {
+        display: inline-block;
+        background: #eaffea;
+        color: #28a745;
+        padding: 4px 10px;
+        border-radius: 20px;
+        margin-right: 8px;
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+
+      .gmeta p {
+        margin: 6px 0;
+        color: #444;
+      }
+
+      .actions {
+        margin-top: 12px;
+        display: flex;
+        gap: 10px;
+      }
+
+      .btn-join,
+      .btn-leave {
+        flex: 1;
+        padding: 10px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 600;
+        border: none;
+        transition: 0.25s ease;
+      }
+
+      .btn-join {
+        background: #28a745;
+        color: white;
+      }
+      .btn-join:hover {
+        background: #1f7c36;
+      }
+
+      .btn-leave {
+        background: #d9534f;
+        color: white;
+      }
+      .btn-leave:hover {
+        background: #b52b27;
+      }
+
+      .btn-secondary {
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 2px solid #28a745;
+        background: white;
+        color: #28a745;
+        cursor: pointer;
+        transition: 0.25s ease;
+      }
+
+      .btn-secondary:hover {
+        background: #eaffea;
+      }
+
+      .footer {
+        text-align: center;
+        padding: 16px;
+        color: white;
+        margin-top: auto;
+      }
+      .group-search-bar {
+        width: 100%;
+        padding: 10px 0;
+        display: flex;
+        justify-content: center;
+        margin-bottom: 10px;
+      }
+
+      #groupSearchInput {
+        width: 100%;
+        max-width: 450px;
+        padding: 12px 15px;
+        border-radius: 12px;
+        border: 1px solid #ccc;
+        font-size: 1rem;
+        background: #fff;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        transition: 0.3s;
+      }
+
+      #groupSearchInput:focus {
+        border-color: #00c06b;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(0, 200, 110, 0.25);
+      }
+      /* ========================= NAVBAR (GLASS + NEON GREEN) ========================= */
+
+      .enhanced-nav {
+        background: rgba(0, 0, 0, 0.45);
+        backdrop-filter: blur(12px);
+        padding: 16px 30px;
+        position: sticky;
+        top: 0;
+        z-index: 500;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+      }
+
+      .nav-inner {
+        max-width: 1250px;
+        margin: auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .nav-logo {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: #ffffff;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .nav-logo span {
+        color: #8affc1;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 28px;
+      }
+
+      .nav-links a {
+        color: #ffffffcc;
+        text-decoration: none;
+        font-size: 1rem;
+        font-weight: 500;
+        position: relative;
+        transition: 0.25s ease;
+      }
+
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: #85ffbd;
+      }
+
+      .nav-links a.active::after,
+      .nav-links a:hover::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -4px;
+        height: 3px;
+        width: 100%;
+        background: #85ffbd;
+        border-radius: 4px;
+      }
+
+      /* ========================= FOOTER ========================= */
+
+      .enhanced-footer {
+        background: rgba(0, 0, 0, 0.75);
+        color: #fff;
+        padding: 40px 30px;
+        margin-top: 40px;
+        backdrop-filter: blur(8px);
+      }
+
+      .footer-inner {
+        max-width: 1250px;
+        margin: auto;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 40px;
+      }
+
+      .footer-inner h3,
+      .footer-inner h4 {
+        color: #85ffbd;
+      }
+
+      .footer-links a {
+        color: #ffffffbb;
+        text-decoration: none;
+        display: block;
+        margin: 6px 0;
+        transition: 0.25s ease;
+      }
+
+      .footer-links a:hover {
+        color: #85ffbd;
+      }
+
+      .footer-bottom {
+        text-align: center;
+        padding-top: 18px;
+        margin-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.25);
+        color: #cccccc;
+        font-size: 0.9rem;
+      }
+    </style>
+
+    <script src="mygroups_script.js" defer></script>
+  </head>
+
+  <body>
+    <header class="enhanced-nav">
+      <div class="nav-inner">
+        <div class="nav-logo">🏏 <span>SportsConnect</span></div>
+
+        <nav class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="discover.html">Discover</a>
+          <a href="events.html">Events</a>
+          <a href="mygroups.html" class="active">My Groups</a>
+          <a href="profile.html">Profile</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section id="group-content">
+        <!-- GROUP SEARCH BAR -->
+        <div class="group-search-bar">
+          <input
+            type="text"
+            id="groupSearchInput"
+            placeholder="Search groups by name, sport or location..."
+          />
+        </div>
+
+        <!-- This area will be completely filled by renderMyGroupsPage() -->
+        <!-- Example structure of what JS will generate:
+          - User header
+          - Group grid
+          - Join/Leave buttons
+      --></section>
+    </main>
+
+    <footer class="enhanced-footer">
+      <div class="footer-inner">
+        <div>
+          <h3>🏏 SportsConnect</h3>
+          <p>Find grounds, join groups, and play your sport.</p>
+        </div>
+
+        <div class="footer-links">
+          <h4>Navigation</h4>
+          <a href="index.html">Home</a>
+          <a href="discover.html">Discover</a>
+          <a href="events.html">Events</a>
+          <a href="mygroups.html">My Groups</a>
+          <a href="profile.html">Profile</a>
+        </div>
+
+        <div class="footer-social">
+          <h4>Contact</h4>
+          <p>Email: sportsconnect@gmail.com</p>
+          <p>Phone: 999-888-7777</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        © 2025 SportsConnect — All Rights Reserved
+      </div>
+    </footer>
+  </body>
+</html>

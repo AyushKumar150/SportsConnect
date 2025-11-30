@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Event Details | SportsConnect</title>
+
+    <!-- Base home CSS for theme consistency -->
+    <link rel="stylesheet" href="home_style.css" />
+
+    <!-- Event details custom styling -->
+    <style>
+      body {
+        background: #f8faf8;
+        margin: 0;
+        font-family: system-ui, sans-serif;
+      }
+
+      .event-hero {
+        width: 100%;
+        height: 360px;
+        border-radius: 14px;
+        overflow: hidden;
+        position: relative;
+        margin-bottom: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      .event-hero img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transform: scale(1.05);
+      }
+
+      .event-hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(0, 0, 0, 0.1),
+          rgba(0, 0, 0, 0.65)
+        );
+        display: flex;
+        align-items: flex-end;
+        padding: 28px;
+      }
+
+      .event-title {
+        color: #fff;
+        font-size: 2rem;
+        font-weight: 800;
+        margin: 0;
+      }
+
+      .event-sub {
+        color: #e5f9e8;
+        margin-top: 6px;
+        font-size: 1rem;
+      }
+
+      .details-container {
+        max-width: 1200px;
+        margin: auto;
+        padding: 20px;
+        display: grid;
+        grid-template-columns: 1fr 320px;
+        gap: 20px;
+      }
+
+      .details-card {
+        background: white;
+        border-radius: 14px;
+        padding: 20px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+      }
+
+      .details-card h3 {
+        margin: 0 0 10px;
+        color: #0f4c2e;
+      }
+
+      .details-card p {
+        color: #444;
+        line-height: 1.5;
+      }
+
+      .side-card {
+        background: white;
+        border-radius: 14px;
+        padding: 20px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+      }
+
+      .btn-join {
+        padding: 12px 16px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #00c06b, #008c47);
+        border: none;
+        color: white;
+        font-weight: 700;
+        cursor: pointer;
+        width: 100%;
+        margin-top: 14px;
+      }
+
+      .btn-join:hover {
+        background: linear-gradient(135deg, #00e17a, #00a353);
+      }
+
+      .btn-back {
+        margin-top: 10px;
+        padding: 10px 14px;
+        background: white;
+        border: 1px solid #ddd;
+        color: #222;
+        cursor: pointer;
+        border-radius: 10px;
+        width: 100%;
+      }
+
+      @media (max-width: 900px) {
+        .details-container {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+
+    <script src="event_details.js" defer></script>
+  </head>
+  <body>
+    <!-- BLACK HEADER (same as home) -->
+    <header class="navbar enhanced-nav">
+      <div class="nav-inner">
+        <div class="nav-logo">🏏 <span>SportsConnect</span></div>
+
+        <nav class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="discover.html">Discover</a>
+          <a href="events.html">Events</a>
+          <a href="mygroups.html">My Groups</a>
+          <a href="profile.html">Profile</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="container">
+      <!-- EVENT HERO -->
+      <div class="event-hero">
+        <img id="eventCover" src="" />
+        <div class="event-hero-overlay">
+          <div>
+            <h1 class="event-title" id="eventTitle">Loading…</h1>
+            <div class="event-sub" id="eventLocation">Location</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MAIN DETAILS GRID -->
+      <div class="details-container">
+        <!-- MAIN DETAILS -->
+        <div class="details-card">
+          <h3 style="margin-top: 20px">Category</h3>
+          <p id="eventCategory"></p>
+
+          <h3 style="margin-top: 20px">Skill Level</h3>
+          <p id="eventSkill"></p>
+
+          <h3 style="margin-top: 20px">Registration Fee</h3>
+          <p id="eventFee"></p>
+
+          <h3 style="margin-top: 20px">Contact</h3>
+          <p id="eventContact"></p>
+
+          <h3 style="margin-top: 20px">Rules</h3>
+          <ul id="eventRules"></ul>
+
+          <h3 style="margin-top: 20px">Highlights</h3>
+          <ul id="eventHighlights"></ul>
+
+          <h3 style="margin-top: 20px">What to Bring</h3>
+          <ul id="eventBring"></ul>
+
+          <h3>About This Event</h3>
+          <p id="eventDescription">Loading description…</p>
+
+          <h3 style="margin-top: 20px">Event Details</h3>
+          <p><strong>Date:</strong> <span id="eventDate"></span></p>
+          <p><strong>Location:</strong> <span id="eventLocation2"></span></p>
+        </div>
+
+        <!-- SIDE COLUMN -->
+        <div class="side-card">
+          <h3>Actions</h3>
+          <button class="btn-join" id="joinBtn">Join Event</button>
+          <button class="btn-back" onclick="window.location.href='events.html'">
+            Back to Events
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER (Black) -->
+    <footer class="enhanced-footer">
+      <div class="footer-inner">
+        <div class="footer-left">
+          <h3>🏏 SportsConnect</h3>
+          <p>Connecting players, events & grounds across India.</p>
+        </div>
+
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <a href="index.html">Home</a>
+          <a href="discover.html">Discover</a>
+          <a href="events.html">Events</a>
+          <a href="mygroups.html">My Groups</a>
+        </div>
+
+        <div class="footer-social">
+          <h4>Contact</h4>
+          <p>Email: sportsconnect@gmail.com</p>
+          <p>Phone: 999-888-7777</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        © 2025 SportsConnect — All Rights Reserved.
+      </div>
+    </footer>
+  </body>
+</html>

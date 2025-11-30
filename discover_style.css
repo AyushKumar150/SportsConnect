@@ -1,0 +1,233 @@
+/* ============================================================
+   DISCOVER PAGE — FULL CLEAN REWRITE
+   Modern White Theme + Green Accents
+   ============================================================ */
+
+/* PAGE CONTAINER */
+.discover-container {
+  max-width: 1250px;
+  margin: auto;
+  padding: 20px;
+}
+
+/* SECTION TITLES */
+.section-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #0f4c2e;
+  margin-bottom: 15px;
+}
+
+/* MAP SECTION */
+#discoverMap {
+  width: 100%;
+  height: 420px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  margin-bottom: 25px;
+}
+
+/* SEARCH + LOCATE ROW */
+.discover-top-bar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.discover-search-input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  font-size: 1rem;
+}
+
+.btn-green {
+  background: linear-gradient(135deg, #00c06b, #009a55);
+  color: #fff;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+.btn-green:hover {
+  transform: translateY(-2px);
+}
+
+/* FILTER PILLS */
+#filterPills {
+  margin: 20px 0;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pill {
+  padding: 8px 14px;
+  background: #eafaf0;
+  border-radius: 20px;
+  color: #0f4c2e;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid #c8f0d8;
+  transition: 0.25s;
+}
+.pill:hover {
+  background: #dffbe8;
+}
+.pill.active {
+  background: #00c06b;
+  color: white;
+  border-color: #00c06b;
+}
+
+/* TWO COLUMN LAYOUT */
+.discover-grid {
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: 20px;
+}
+
+/* LEFT LIST PANEL */
+.ground-card-compact {
+  display: flex;
+  gap: 10px;
+  background: white;
+  border-radius: 12px;
+  padding: 10px;
+  margin-bottom: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  transition: 0.3s;
+}
+
+.gcard-thumb {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.gcard-body h4 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #0f4c2e;
+}
+.small-muted {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+/* VIEW BUTTON */
+.btn-view-small {
+  margin-top: 8px;
+  padding: 6px 12px;
+  background: linear-gradient(135deg, #00c06b, #009a55);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: 0.25s;
+}
+.btn-view-small:hover {
+  transform: scale(1.05);
+}
+
+/* POPUP BUTTON FIX */
+.leaflet-popup-content .btn-view-small {
+  background: linear-gradient(135deg, #00c06b, #009a55) !important;
+  color: #fff !important;
+  border: none !important;
+  padding: 6px 12px !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+}
+
+/* POPUP STYLING */
+.popup-container {
+  font-size: 14px;
+  color: #333;
+}
+.weather-pill {
+  margin-top: 6px;
+  padding: 4px 8px;
+  background: #f4fff7;
+  border-radius: 8px;
+  display: inline-block;
+  font-weight: 600;
+  color: #0f4c2e;
+}
+
+/* POPULAR SECTION */
+#popularSection .ground-card-compact {
+  background: #ffffff;
+}
+#popularSection .btn-view-small {
+  background: linear-gradient(135deg, #00c06b, #009a55);
+  color: white;
+}
+
+/* ROUTE BUTTONS */
+.route-buttons {
+  margin: 15px 0 25px;
+  display: flex;
+  gap: 10px;
+}
+
+.route-btn {
+  background: #fff;
+  border: 1px solid #aaa;
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.25s;
+}
+
+.route-btn:hover {
+  background: #eee;
+}
+
+/* ADD GROUND MODAL */
+#createGroundModal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+.modal-box {
+  width: 360px;
+  background: white;
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+}
+
+.modal-box h3 {
+  margin: 0 0 15px;
+  color: #0f4c2e;
+}
+
+.modal-box input,
+.modal-box select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  border: 1px solid #ccc;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .discover-grid {
+    grid-template-columns: 1fr;
+  }
+  #discoverMap {
+    height: 350px;
+  }
+}

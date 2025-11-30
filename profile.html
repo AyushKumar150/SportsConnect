@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile | SportsConnect</title>
+
+    <!-- Global Styles -->
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="home_style.css" />
+
+    <!-- Page Styling -->
+    <style>
+      body {
+        background: #f4faf4;
+        font-family: system-ui, sans-serif;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* ========================= NAVBAR ========================= */
+      .enhanced-nav {
+        background: rgba(0, 0, 0, 0.55);
+        backdrop-filter: blur(10px);
+        padding: 14px 30px;
+        position: sticky;
+        top: 0;
+        z-index: 500;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+      }
+
+      .nav-inner {
+        max-width: 1250px;
+        margin: auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .nav-logo {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .nav-logo span {
+        color: #28ff8a;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 30px;
+      }
+
+      .nav-links a {
+        color: #ffffffcc;
+        text-decoration: none;
+        font-size: 1rem;
+        font-weight: 500;
+        position: relative;
+        transition: 0.3s;
+      }
+
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: #76ffb1;
+      }
+
+      .nav-links a.active::after,
+      .nav-links a:hover::after {
+        content: "";
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: #76ffb1;
+        border-radius: 2px;
+      }
+
+      /* ======================= PROFILE LAYOUT ======================= */
+      .profile-container {
+        max-width: 1200px;
+        margin: 30px auto;
+        padding: 20px;
+      }
+
+      .profile-grid {
+        display: grid;
+        grid-template-columns: 380px 1fr;
+        gap: 25px;
+      }
+
+      .card {
+        background: #ffffff;
+        padding: 22px;
+        border-radius: 16px;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+      }
+
+      .card h3 {
+        margin-top: 0;
+        color: #0f4c2e;
+      }
+
+      .profile-view p {
+        margin: 10px 0;
+        font-size: 1.05rem;
+      }
+
+      /* ===================== PROFILE FORM ===================== */
+      .profile-form label {
+        font-weight: 600;
+        margin-bottom: 5px;
+        display: inline-block;
+      }
+
+      .profile-form input,
+      .profile-form select,
+      .profile-form textarea {
+        width: 100%;
+        padding: 12px;
+        border-radius: 10px;
+        border: 1px solid #ccc;
+        margin-bottom: 15px;
+        font-size: 1rem;
+      }
+
+      .btn-save {
+        padding: 12px 20px;
+        border-radius: 10px;
+        border: none;
+        background: linear-gradient(135deg, #00c06b, #009a55);
+        color: white;
+        font-weight: 700;
+        cursor: pointer;
+        width: 100%;
+        transition: 0.25s;
+      }
+
+      .btn-save:hover {
+        transform: scale(1.03);
+      }
+
+      .logout-btn {
+        padding: 10px 14px;
+        border: none;
+        background: #d9534f;
+        color: white;
+        border-radius: 8px;
+        cursor: pointer;
+        width: 100%;
+        margin-top: 8px;
+      }
+
+      /* ========================= FOOTER ========================= */
+      .enhanced-footer {
+        background: #000;
+        padding: 40px;
+        margin-top: 40px;
+        color: #fff;
+      }
+
+      .footer-inner {
+        max-width: 1200px;
+        margin: auto;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 40px;
+      }
+
+      .footer-inner h3,
+      .footer-inner h4 {
+        color: #76ffb1;
+      }
+
+      .footer-links a {
+        color: #e0e0e0;
+        text-decoration: none;
+        display: block;
+        margin-bottom: 8px;
+        transition: 0.25s;
+      }
+
+      .footer-links a:hover {
+        color: #76ffb1;
+      }
+
+      .footer-bottom {
+        text-align: center;
+        margin-top: 25px;
+        padding-top: 10px;
+        border-top: 1px solid rgba(255, 255, 255, 0.25);
+        color: #bbb;
+      }
+
+      @media (max-width: 900px) {
+        .profile-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+
+    <script src="profile_script.js" defer></script>
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+    <header class="enhanced-nav">
+      <div class="nav-inner">
+        <div class="nav-logo">🏏 <span>SportsConnect</span></div>
+        <nav class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="discover.html">Discover</a>
+          <a href="events.html">Events</a>
+          <a href="mygroups.html">My Groups</a>
+          <a href="profile.html" class="active">Profile</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="profile-container">
+      <h2 style="color: #0f4c2e; font-size: 1.8rem; margin-bottom: 20px">
+        👤 My Profile
+      </h2>
+
+      <div class="profile-grid">
+        <!-- LEFT: PROFILE VIEW -->
+        <div class="card profile-view" id="profileView">
+          <!-- Filled dynamically -->
+        </div>
+
+        <!-- RIGHT: PROFILE EDIT FORM -->
+        <div class="card">
+          <h3>Edit Profile</h3>
+
+          <form id="profileForm" class="profile-form">
+            <label>Name</label>
+            <input type="text" id="profileName" required />
+
+            <label>Email</label>
+            <input type="email" id="profileEmail" required />
+
+            <label>Preferred Sport</label>
+            <select id="profileSport">
+              <option value="">Select a sport</option>
+              <option>Football</option>
+              <option>Cricket</option>
+              <option>Badminton</option>
+              <option>Fitness</option>
+              <option>Running</option>
+            </select>
+
+            <label>Bio</label>
+            <textarea id="profileBio" rows="4"></textarea>
+
+            <button class="btn-save">Save Profile</button>
+          </form>
+
+          <button class="logout-btn" onclick="handleLogout()">Logout</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="enhanced-footer">
+      <div class="footer-inner">
+        <div>
+          <h3>🏏 SportsConnect</h3>
+          <p>Your gateway to sports grounds, groups & events.</p>
+        </div>
+
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <a href="index.html">Home</a>
+          <a href="discover.html">Discover</a>
+          <a href="events.html">Events</a>
+          <a href="mygroups.html">My Groups</a>
+          <a href="profile.html">Profile</a>
+        </div>
+
+        <div class="footer-social">
+          <h4>Contact</h4>
+          <p>Email: sportsconnect@gmail.com</p>
+          <p>Phone: 999-888-7777</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        © 2025 SportsConnect — All Rights Reserved
+      </div>
+    </footer>
+  </body>
+</html>

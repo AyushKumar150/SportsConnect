@@ -1,0 +1,324 @@
+/* ============================================================
+   SPORTS CONNECT — PREMIUM EVENTS PAGE THEME
+   Green × Black Neon Theme | Modern UI | Responsive
+============================================================ */
+
+/* -------------------- GLOBAL -------------------- */
+body {
+  background: #f3fff6;
+  margin: 0;
+  font-family: system-ui, sans-serif;
+}
+
+.container {
+  max-width: 1250px;
+  margin: auto;
+  padding: 20px;
+}
+
+/* -------------------- NAVBAR -------------------- */
+
+.navbar {
+  background: rgb(0, 0, 0);
+  backdrop-filter: blur(12px);
+  padding: 16px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 5px 22px rgba(0, 0, 0, 0.35);
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.nav-links {
+  display: flex;
+  gap: 26px;
+}
+
+.nav-links a {
+  color: #ffffffcc;
+  text-decoration: none;
+  font-weight: 500;
+  position: relative;
+  transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #7affb6;
+}
+
+.nav-links a.active::after,
+.nav-links a:hover::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 3px;
+  background: #7affb6;
+  border-radius: 3px;
+}
+
+/* -------------------- EVENTS HEADER -------------------- */
+.events-header h2 {
+  font-size: 2rem;
+  color: #0c4b2e;
+  margin: 0;
+}
+
+.events-header p {
+  color: #555;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #00c06b, #009a55);
+  border: none;
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: 0.25s;
+}
+.btn-primary:hover {
+  transform: scale(1.05);
+}
+
+.btn-secondary {
+  background: #fff;
+  border: 1px solid #ccc;
+  color: #444;
+  padding: 10px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.25s;
+}
+.btn-secondary:hover {
+  background: #f4f4f4;
+}
+
+/* -------------------- EVENTS GRID -------------------- */
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 22px;
+  margin-top: 20px !important;
+}
+
+.event-card {
+  background: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.1);
+  transition: 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.event-card:hover {
+  transform: translateY(-6px);
+}
+
+.event-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  background: #ddd;
+}
+
+.event-body {
+  padding: 16px;
+}
+
+.event-body h3 {
+  color: #0f4c2e;
+  margin: 0 0 8px;
+}
+
+.event-info {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+/* Buttons inside card */
+.event-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+/* -------------------- MODALS -------------------- */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.modal-content {
+  background: #ffffff;
+  padding: 26px;
+  border-radius: 16px;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.3);
+  width: 90%;
+  max-width: 500px;
+  position: relative;
+}
+
+.close {
+  background: none;
+  border: none;
+  font-size: 26px;
+  position: absolute;
+  right: 20px;
+  top: 12px;
+  cursor: pointer;
+  color: #444;
+}
+
+/* Create Event Form */
+.form-grid input,
+.form-grid select {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+
+/* -------------------- MAP PREVIEW -------------------- */
+#mapPreviewContainer {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* -------------------- FOOTER -------------------- */
+
+.footer {
+  margin-top: 40px !important;
+  background: rgba(0, 0, 0, 0.85);
+  padding: 40px 0;
+  color: #fff;
+  backdrop-filter: blur(6px);
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.footer-left h3 {
+  color: #7affb6;
+}
+
+.footer-links h4,
+.footer-social h4 {
+  color: #7affb6;
+}
+
+.footer-links a,
+.footer-social a {
+  color: #cccccc;
+  text-decoration: none;
+  display: block;
+  margin-bottom: 6px;
+  transition: 0.25s;
+}
+
+.footer-links a:hover,
+.footer-social a:hover {
+  color: #7affb6;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 20px;
+  color: #bbbbbb;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  padding-top: 12px;
+}
+/* ============================================================
+   PREMIUM BUTTON HOVER EFFECTS (GLOBAL)
+============================================================ */
+
+/* Primary Buttons */
+.btn-primary {
+  background: linear-gradient(135deg, #00c06b, #009a55);
+  border: none;
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: 0.25s ease;
+  transform: translateZ(0);
+}
+
+.btn-primary:hover {
+  transform: scale(1.07);
+  box-shadow: 0 6px 22px rgba(0, 255, 136, 0.45);
+  background: linear-gradient(135deg, #00d878, #00b766);
+}
+
+/* Secondary Buttons */
+.btn-secondary {
+  background: #ffffff;
+  border: 1px solid #ccc;
+  color: #333;
+  padding: 10px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.25s ease;
+}
+
+.btn-secondary:hover {
+  border-color: #00c06b;
+  color: #00a35a;
+  background: #f4fff9;
+  transform: scale(1.05);
+  box-shadow: 0 4px 16px rgba(0, 200, 100, 0.25);
+}
+
+/* Danger Buttons (if any) */
+.btn-danger:hover {
+  transform: scale(1.06);
+  box-shadow: 0 4px 15px rgba(255, 60, 60, 0.4);
+}
+
+/* Any button inside event-card */
+.event-card button:hover {
+  transform: scale(1.06);
+  box-shadow: 0 4px 16px rgba(0, 200, 100, 0.3);
+}
+
+/* Modal Submit Button */
+.modal-content button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 18px rgba(0, 180, 100, 0.35);
+}
+
+/* View Details buttons */
+.btn-view-small:hover,
+.btn-details:hover {
+  transform: scale(1.08);
+  box-shadow: 0 4px 18px rgba(0, 255, 120, 0.4);
+  background: linear-gradient(135deg, #00da7b, #00a85d) !important;
+}

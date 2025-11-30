@@ -1,0 +1,555 @@
+/* home_style.css
+   Modern White Theme with Green Accents
+   Use on home/index pages (link in <head>)
+*/
+
+/* --- Base / Utilities --- */
+:root {
+  --accent: #28a745;
+  --accent-600: #1f7c36;
+  --muted: #6b6b6b;
+  --card-bg: #ffffff;
+  --page-bg: #f7faf7;
+  --radius: 12px;
+  --shadow: 0 8px 30px rgba(20, 20, 20, 0.06);
+  --max-width: 1200px;
+  --container-pad: 20px;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial;
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--page-bg);
+  color: #222;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* --- Layout container --- */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 28px var(--container-pad);
+}
+
+/* --- Hero / Map area (home) --- */
+.home-hero {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.hero-left {
+  flex: 1 1 560px;
+  background: linear-gradient(180deg, #fff, #fbfffb);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+
+.hero-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #113;
+  margin: 0 0 8px;
+}
+
+.hero-sub {
+  color: var(--muted);
+  margin: 0 0 20px;
+}
+
+/* map area */
+.map-card {
+  border-radius: var(--radius);
+  background: var(--card-bg);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+#map {
+  width: 100%;
+  height: 320px;
+  display: block;
+}
+
+/* search row */
+.search-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.map-search-box {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #e1e6e1;
+  font-size: 1rem;
+}
+.btn {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+.btn-accent {
+  background: var(--accent);
+  color: #fff;
+}
+.btn-outline {
+  background: #fff;
+  color: var(--accent);
+  border: 1px solid rgba(40, 167, 69, 0.12);
+}
+
+/* --- Popular Grounds section --- */
+.popular-section {
+  margin-top: 28px;
+}
+.popular-title {
+  font-size: 20px;
+  margin: 0 0 12px;
+  color: #113;
+}
+
+/* grid */
+.ground-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+/* ground card */
+.ground-card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.ground-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(20, 20, 20, 0.08);
+}
+
+.ground-thumb {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+}
+
+.ground-body {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.ground-body h4 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #0f4c2e;
+}
+.ground-body .muted {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.ground-actions {
+  margin-top: auto;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* view details button */
+.btn-view {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent), #00b86b);
+  color: #fff;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.14s ease;
+}
+.btn-view:hover {
+  transform: translateY(-2px);
+}
+
+/* small ghost button */
+.btn-ghost {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  background: #fff;
+  color: #444;
+  cursor: pointer;
+}
+
+/* --- Events section --- */
+.events-section {
+  margin-top: 32px;
+  background: #fff;
+  padding: 18px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+.events-title {
+  font-size: 20px;
+  margin: 0 0 12px;
+  color: #113;
+}
+
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.event-card {
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+.event-thumb {
+  width: 120px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.event-content {
+  flex: 1;
+}
+.event-content h4 {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+  color: #0f4c2e;
+}
+.event-content .meta {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin-bottom: 8px;
+}
+
+.event-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+/* small responsive tweaks */
+@media (max-width: 760px) {
+  .home-hero {
+    flex-direction: column;
+  }
+  #map {
+    height: 220px;
+  }
+  .event-thumb {
+    width: 100px;
+    height: 70px;
+  }
+}
+/* HERO background image patch — add to home_style.css */
+.hero-left {
+  position: relative;
+  border-radius: var(--radius);
+  padding: 24px;
+  overflow: visible;
+  background-image: url("WhatsApp Image 2025-10-08 at 00.20.54_cb48c7fa.jpg");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  color: #fff; /* text on hero becomes white for contrast */
+}
+
+/* Soft dark-green overlay so the white text is readable */
+.hero-left::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 76, 46, 0.55),
+    rgba(15, 76, 46, 0.35)
+  );
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Ensure hero content sits above the overlay */
+.hero-left > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Make map card visually distinct on top of the hero image */
+.map-card {
+  background: rgba(
+    255,
+    255,
+    255,
+    0.96
+  ); /* mostly white so the map controls are crisp */
+  border-radius: calc(var(--radius) - 4px);
+  box-shadow: 0 12px 30px rgba(10, 20, 10, 0.08);
+  overflow: hidden;
+}
+
+/* Tweak title color when on image */
+.hero-left .hero-title {
+  color: #ffffff;
+}
+.hero-left .hero-sub {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* Small responsive tweak so the hero image reads well on mobile */
+@media (max-width: 760px) {
+  .hero-left {
+    padding: 16px;
+    background-position: top center;
+  }
+  .hero-left .hero-title {
+    font-size: 22px;
+  }
+}
+/* ======================================================
+   BEAUTIFIED NAVBAR
+   ====================================================== */
+
+.enhanced-nav {
+  background: #ffffff;
+  padding: 14px 0;
+  box-shadow: 0 3px 18px rgba(0, 0, 0, 0.06);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-inner {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-logo {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #0f4c2e;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-logo span {
+  color: #1f7c36;
+}
+
+.nav-links a {
+  margin-left: 22px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #0f4c2e;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #28a745;
+  text-shadow: 0px 0px 3px rgba(40, 167, 69, 0.2);
+}
+
+/* ======================================================
+   HERO SECTION WITH IMAGE
+   ====================================================== */
+
+.home-hero {
+  margin-top: 20px;
+}
+
+.hero-banner {
+  width: 100%;
+  height: 320px;
+  border-radius: 14px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.1);
+}
+
+.hero-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.55));
+  display: flex;
+  align-items: flex-end;
+  padding: 30px;
+}
+
+.hero-banner-overlay h1 {
+  color: #fff;
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+/* ======================================================
+   MAP BELOW HERO SECTION
+   ====================================================== */
+
+.map-section {
+  margin-top: 26px;
+}
+
+.map-card-large {
+  width: 100%;
+  height: 360px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+}
+
+#map {
+  width: 100%;
+  height: 100%;
+}
+
+/* ======================================================
+   FOOTER
+   ====================================================== */
+
+.enhanced-footer {
+  background: #0f4c2e;
+  color: #fff;
+  padding-top: 30px;
+  margin-top: 40px;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 20px 30px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+}
+
+.footer-links a {
+  color: #b9ffce;
+  text-decoration: none;
+  display: block;
+  margin-top: 6px;
+}
+
+.footer-links a:hover {
+  color: #fff;
+}
+
+.footer-bottom {
+  padding: 12px;
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 0.9rem;
+  margin-top: 10px;
+}
+/* ===== HEADER BLACK THEME ===== */
+.enhanced-nav {
+  background: #000 !important;
+  box-shadow: 0 3px 18px rgba(0, 0, 0, 0.4);
+}
+
+.nav-logo,
+.nav-logo span,
+.nav-links a {
+  color: #fff !important;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #00d46b !important;
+  text-shadow: 0px 0px 4px rgba(0, 255, 120, 0.5);
+}
+/* ===== FOOTER BLACK THEME ===== */
+.enhanced-footer {
+  background: #000 !important;
+  color: #fff !important;
+}
+
+.enhanced-footer h3,
+.enhanced-footer h4,
+.footer-left p,
+.footer-social p,
+.footer-links a {
+  color: #e0e0e0 !important;
+}
+
+.footer-links a:hover {
+  color: #00d46b !important;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.25) !important;
+  color: #ccc !important;
+}
+/* ===== EXPANDED HERO BANNER ===== */
+.hero-banner {
+  height: 420px !important; /* increased */
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+}
+
+.hero-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  transform: scale(1.05); /* slight zoom for a premium look */
+}
+
+.hero-banner-overlay {
+  padding: 40px !important;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.1) 0%,
+    rgba(0, 0, 0, 0.65) 75%
+  ) !important;
+}
+
+.hero-banner-overlay h1 {
+  font-size: 2.3rem !important;
+}

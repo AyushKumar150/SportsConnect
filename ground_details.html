@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ground Details — SportsConnect</title>
+
+    <!-- Link the home CSS (white theme w/ green accents) -->
+    <link rel="stylesheet" href="home_style.css" />
+
+    <!-- small local styles for hero layout -->
+    <style>
+      .hero-hero {
+        position: relative;
+        width: 100%;
+        height: 360px;
+        overflow: hidden;
+        border-radius: 14px;
+        margin-bottom: 18px;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+      }
+      .hero-hero img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        filter: contrast(0.95) saturate(1.05);
+      }
+      .hero-overlay {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(0, 0, 0, 0) 0%,
+          rgba(0, 0, 0, 0.45) 45%,
+          rgba(0, 0, 0, 0.55) 100%
+        );
+        color: #fff;
+        padding: 22px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+      }
+      .hero-title {
+        font-size: 26px;
+        font-weight: 800;
+        margin: 0;
+      }
+      .hero-sub {
+        color: #dfe;
+        margin-top: 6px;
+        font-size: 0.95rem;
+      }
+
+      .details-grid {
+        display: grid;
+        grid-template-columns: 1fr 360px;
+        gap: 20px;
+        align-items: start;
+      }
+
+      .card {
+        background: #fff;
+        border-radius: 12px;
+        padding: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+      }
+
+      .facilities-list {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 10px;
+      }
+      .facility {
+        background: #f3fff6;
+        color: #0a5a2a;
+        padding: 8px 10px;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 0.95rem;
+      }
+
+      .stat-pill {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: #f6faf7;
+        margin-bottom: 10px;
+        font-weight: 700;
+        color: #0f4c2e;
+      }
+
+      .crowd-level {
+        font-size: 1.2rem;
+        font-weight: 800;
+        color: var(--accent-600);
+      }
+
+      .action-row {
+        display: flex;
+        gap: 12px;
+        margin-top: 12px;
+      }
+      .btn-primary {
+        background: linear-gradient(135deg, #00c06b, #009a55);
+        color: #fff;
+        padding: 10px 14px;
+        border-radius: 10px;
+        border: none;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .btn-ghost {
+        padding: 10px 14px;
+        border-radius: 10px;
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        background: #fff;
+        cursor: pointer;
+      }
+      /* ================== NOTICE BOARD ================== */
+
+      .notice-list {
+        max-height: 280px;
+        overflow-y: auto;
+        padding-right: 6px;
+        margin-bottom: 12px;
+      }
+
+      .notice-item {
+        background: #f3fff5;
+        padding: 10px 12px;
+        border-radius: 10px;
+        margin-bottom: 10px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+        border-left: 4px solid #00c06b;
+      }
+
+      .notice-item-header {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.9rem;
+        color: #0f4c2e;
+        margin-bottom: 4px;
+      }
+
+      .notice-input {
+        width: 100%;
+        min-height: 90px;
+        border-radius: 10px;
+        border: 1px solid #ccc;
+        padding: 12px;
+        font-size: 1rem;
+        resize: vertical;
+      }
+
+      .notice-delete {
+        cursor: pointer;
+        color: #d9534f;
+        font-weight: 700;
+      }
+
+      @media (max-width: 980px) {
+        .details-grid {
+          grid-template-columns: 1fr;
+        }
+        .hero-hero {
+          height: 260px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container" style="padding-top: 26px; padding-bottom: 40px">
+      <a href="index.html" class="btn-ghost" style="margin-bottom: 12px"
+        >← Back to Home</a
+      >
+
+      <!-- Hero -->
+      <div class="hero-hero card">
+        <img id="heroImage" src="" alt="Ground image" />
+        <div class="hero-overlay">
+          <div>
+            <h1 id="heroName" class="hero-title">Ground Name</h1>
+            <div class="hero-sub" id="heroLocation">Location</div>
+          </div>
+          <div style="text-align: right">
+            <div class="stat-pill" id="weatherPill">Weather: —</div>
+            <div class="stat-pill" id="crowdPill">Crowd: —</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Details Grid -->
+      <div class="details-grid">
+        <div>
+          <div class="card">
+            <h3 style="margin-top: 0">About this ground</h3>
+            <p id="groundDescription">Loading description…</p>
+
+            <h4 style="margin-top: 16px">Facilities</h4>
+            <div class="facilities-list" id="facilitiesList"></div>
+
+            <h4 style="margin-top: 18px">Details</h4>
+            <p><strong>Coordinates:</strong> <span id="coordsText">—</span></p>
+            <p>
+              <strong>Estimated crowd:</strong> <span id="crowdText">—</span>
+            </p>
+
+            <div class="action-row">
+              <button id="openMapsBtn" class="btn-primary">Open in Maps</button>
+              <button id="checkinBtn" class="btn-ghost">Check In</button>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top: 14px">
+            <h4>Contact & Notes</h4>
+            <p id="contactText">No contact provided.</p>
+          </div>
+        </div>
+        <!-- NOTICE BOARD -->
+        <div class="card" style="margin-top: 14px">
+          <h3 style="margin-top: 0">📢 Notice Board</h3>
+
+          <div id="noticeList" class="notice-list"></div>
+
+          <textarea
+            id="noticeInput"
+            class="notice-input"
+            placeholder="Write a new notice..."
+          ></textarea>
+
+          <button
+            id="addNoticeBtn"
+            class="btn-primary"
+            style="margin-top: 10px"
+          >
+            Post Notice
+          </button>
+        </div>
+
+        <aside>
+          <div class="card">
+            <h4>Quick Stats</h4>
+            <div id="quickStats">
+              <div style="margin-bottom: 8px">
+                <strong>Peak Hours:</strong> <span id="peakHours">—</span>
+              </div>
+              <div style="margin-bottom: 8px">
+                <strong>Last check-ins:</strong>
+                <span id="lastCheckins">0</span>
+              </div>
+              <div style="margin-bottom: 8px">
+                <strong>Popularity:</strong> <span id="popularity">—</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top: 14px">
+            <h4>Other grounds</h4>
+            <div id="otherGroundsList"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <script src="ground_details.js" defer></script>
+  </body>
+</html>
